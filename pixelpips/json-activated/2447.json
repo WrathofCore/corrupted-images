@@ -1,0 +1,44 @@
+{
+ "name": "Pixel Pip #2447",
+ "description": "Pixel Pips. 3,334 on Robinhood Chain. Burn a unit to activate a pip: the antenna lights and it earns its floor. Dormant pips earn nothing.",
+ "image": "https://img.syst3mc0r3.art/pixelpips/activated/2447.png",
+ "attributes": [
+  {
+   "trait_type": "Floor",
+   "value": "MSTR"
+  },
+  {
+   "trait_type": "Tier",
+   "value": "STATIC"
+  },
+  {
+   "trait_type": "Face Colour",
+   "value": "Carmine"
+  },
+  {
+   "trait_type": "Mouth",
+   "value": "Zigzag"
+  },
+  {
+   "trait_type": "Ears",
+   "value": "Bolts"
+  },
+  {
+   "trait_type": "Eyewear",
+   "value": "None"
+  },
+  {
+   "trait_type": "Blush",
+   "value": "Yes"
+  },
+  {
+   "trait_type": "Pupils",
+   "value": "Colour"
+  },
+  {
+   "trait_type": "Status",
+   "value": "Activated"
+  }
+ ],
+ "animation_url": "https://img.syst3mc0r3.art/pixelpips/gifs/2447.gif"
+}
