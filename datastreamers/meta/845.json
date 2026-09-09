@@ -1,0 +1,57 @@
+{
+ "name": "DATASTREAMERS #845",
+ "description": "Something in the simulation failed. The gravity is still correct. Everything else is falling in.\n\n1000 corrupted frames from a physics simulation. Real Schwarzschild null-geodesic raytracing, rendered live in WebGL2. Every token is a unique recipe: what fell in, what it hit, how it broke, where you're standing.",
+ "image": "https://img.syst3mc0r3.art/datastreamers/img/845.webp",
+ "animation_url": "https://img.syst3mc0r3.art/datastreamers/view.html?style=vinyl_mono&style2=helix_vapor&split=0.65&mseed=4o7tk&geo=jets&jetang=30&incl=84&fov=19&rin=2&rout=10&beam=4.5&gaps=0.1-0.2,0.4-0.55&speed=0.2&glitch=0.68&sweep=0.5",
+ "external_url": "https://syst3mc0r3.art",
+ "attributes": [
+  {
+   "trait_type": "Object",
+   "value": "jets"
+  },
+  {
+   "trait_type": "Buffer",
+   "value": "vinyl_mono"
+  },
+  {
+   "trait_type": "Second Buffer",
+   "value": "helix_vapor"
+  },
+  {
+   "trait_type": "Structure",
+   "value": "short cone"
+  },
+  {
+   "trait_type": "Gaps",
+   "value": "yes"
+  },
+  {
+   "trait_type": "Beaming",
+   "value": "lopsided"
+  },
+  {
+   "trait_type": "Angle",
+   "value": "edge-on"
+  },
+  {
+   "trait_type": "Framing",
+   "value": "wide"
+  },
+  {
+   "trait_type": "Roll",
+   "value": "level"
+  },
+  {
+   "trait_type": "Offset",
+   "value": "centered"
+  },
+  {
+   "trait_type": "Symptom: glitch",
+   "value": "mid"
+  },
+  {
+   "trait_type": "Symptom: sweep",
+   "value": "low"
+  }
+ ]
+}

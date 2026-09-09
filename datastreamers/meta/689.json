@@ -1,0 +1,57 @@
+{
+ "name": "DATASTREAMERS #689",
+ "description": "Something in the simulation failed. The gravity is still correct. Everything else is falling in.\n\n1000 corrupted frames from a physics simulation. Real Schwarzschild null-geodesic raytracing, rendered live in WebGL2. Every token is a unique recipe: what fell in, what it hit, how it broke, where you're standing.",
+ "image": "https://img.syst3mc0r3.art/datastreamers/img/689.webp",
+ "animation_url": "https://img.syst3mc0r3.art/datastreamers/view.html?style=morse_ember&style2=binary_acid&split=0.4&mseed=erkoo&geo=disk&incl=8&fov=4&rin=3&rout=7&beam=4.5&gaps=0.35-0.45,0.65-0.75&speed=0.85&flicker=0.68&scatter=1",
+ "external_url": "https://syst3mc0r3.art",
+ "attributes": [
+  {
+   "trait_type": "Object",
+   "value": "disk"
+  },
+  {
+   "trait_type": "Buffer",
+   "value": "morse_ember"
+  },
+  {
+   "trait_type": "Second Buffer",
+   "value": "binary_acid"
+  },
+  {
+   "trait_type": "Structure",
+   "value": "thin ring"
+  },
+  {
+   "trait_type": "Gaps",
+   "value": "yes"
+  },
+  {
+   "trait_type": "Beaming",
+   "value": "lopsided"
+  },
+  {
+   "trait_type": "Angle",
+   "value": "face-on"
+  },
+  {
+   "trait_type": "Framing",
+   "value": "close"
+  },
+  {
+   "trait_type": "Roll",
+   "value": "level"
+  },
+  {
+   "trait_type": "Offset",
+   "value": "centered"
+  },
+  {
+   "trait_type": "Symptom: scatter",
+   "value": "high"
+  },
+  {
+   "trait_type": "Symptom: flicker",
+   "value": "mid"
+  }
+ ]
+}

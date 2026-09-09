@@ -1,0 +1,53 @@
+{
+ "name": "DATASTREAMERS #52",
+ "description": "Something in the simulation failed. The gravity is still correct. Everything else is falling in.\n\n1000 corrupted frames from a physics simulation. Real Schwarzschild null-geodesic raytracing, rendered live in WebGL2. Every token is a unique recipe: what fell in, what it hit, how it broke, where you're standing.",
+ "image": "https://img.syst3mc0r3.art/datastreamers/img/52.webp",
+ "animation_url": "https://img.syst3mc0r3.art/datastreamers/view.html?style=binary_acid&mseed=tbzim&geo=field+jets&jetang=17&incl=25&fov=5&roll=-63&rin=2&rout=9&beam=3.5&speed=0.75&infall=0.5",
+ "external_url": "https://syst3mc0r3.art",
+ "attributes": [
+  {
+   "trait_type": "Object",
+   "value": "field + jets"
+  },
+  {
+   "trait_type": "Buffer",
+   "value": "binary_acid"
+  },
+  {
+   "trait_type": "Second Buffer",
+   "value": "none"
+  },
+  {
+   "trait_type": "Structure",
+   "value": "standard disk"
+  },
+  {
+   "trait_type": "Gaps",
+   "value": "no"
+  },
+  {
+   "trait_type": "Beaming",
+   "value": "lopsided"
+  },
+  {
+   "trait_type": "Angle",
+   "value": "tilted"
+  },
+  {
+   "trait_type": "Framing",
+   "value": "close"
+  },
+  {
+   "trait_type": "Roll",
+   "value": "rolled"
+  },
+  {
+   "trait_type": "Offset",
+   "value": "centered"
+  },
+  {
+   "trait_type": "Symptom: infall",
+   "value": "low"
+  }
+ ]
+}

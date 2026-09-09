@@ -1,0 +1,53 @@
+{
+ "name": "DATASTREAMERS #95",
+ "description": "Something in the simulation failed. The gravity is still correct. Everything else is falling in.\n\n1000 corrupted frames from a physics simulation. Real Schwarzschild null-geodesic raytracing, rendered live in WebGL2. Every token is a unique recipe: what fell in, what it hit, how it broke, where you're standing.",
+ "image": "https://img.syst3mc0r3.art/datastreamers/img/95.webp",
+ "animation_url": "https://img.syst3mc0r3.art/datastreamers/view.html?style=symbols_ember&mseed=3p6ea&geo=field&incl=42&fov=12&roll=-53&beam=0.5&px=3.4&py=-3.3&speed=0.55&sweep=1",
+ "external_url": "https://syst3mc0r3.art",
+ "attributes": [
+  {
+   "trait_type": "Object",
+   "value": "field"
+  },
+  {
+   "trait_type": "Buffer",
+   "value": "symbols_ember"
+  },
+  {
+   "trait_type": "Second Buffer",
+   "value": "none"
+  },
+  {
+   "trait_type": "Structure",
+   "value": "sky"
+  },
+  {
+   "trait_type": "Gaps",
+   "value": "no"
+  },
+  {
+   "trait_type": "Beaming",
+   "value": "symmetric"
+  },
+  {
+   "trait_type": "Angle",
+   "value": "tilted"
+  },
+  {
+   "trait_type": "Framing",
+   "value": "mid"
+  },
+  {
+   "trait_type": "Roll",
+   "value": "rolled"
+  },
+  {
+   "trait_type": "Offset",
+   "value": "off-center"
+  },
+  {
+   "trait_type": "Symptom: sweep",
+   "value": "mid"
+  }
+ ]
+}
