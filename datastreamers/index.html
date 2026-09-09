@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corrupted frames from a Schwarzschild simulation — DATASTREAMERS</title>
+<meta property="og:title" content="Corrupted frames from a Schwarzschild simulation">
+<meta property="og:description" content="1000 figures. The gravity is still correct. Everything else is falling in.">
+<meta property="og:image" content="https://img.syst3mc0r3.art/datastreamers/img/1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#141414; --mute:#6b6b6b; --rule:#c9c9c4; --ref:#a00000; --paper:#fff;
+    --text:640px; --wide:1120px; font-family:"STIX Two Text",Georgia,"Times New Roman",serif; font-size:17px; line-height:1.55; }
+  *{box-sizing:border-box}
+  html{background:var(--paper)} body{margin:0;color:var(--ink);font-variant-numeric:oldstyle-nums}
+  a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+  a:hover,a:focus-visible{text-decoration-color:var(--ref);outline:none}
+  a.ref{color:var(--ref);text-decoration:none}
+  a.ref:hover,a.ref:focus-visible{text-decoration:underline}
+  button{font:inherit;color:var(--ref);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+  button:hover,button:focus-visible{text-decoration:underline;outline:none}
+  button[aria-pressed=true]{color:var(--ink);font-weight:600}
+  .page{max-width:var(--wide);margin:0 auto;padding:0 28px 120px}
+  .col{max-width:var(--text);margin:0 auto}
+  /* running head */
+  header.run{display:flex;justify-content:space-between;gap:20px;padding:18px 0 0;font-size:13px;color:var(--mute);letter-spacing:.02em}
+  header.run nav a{margin-left:16px;text-decoration:none;color:var(--mute)}
+  header.run nav a.on,header.run nav a:hover{color:var(--ink)}
+  /* title block */
+  .title{text-align:center;margin:56px auto 8px}
+  .title h1{font-size:34px;font-weight:500;line-height:1.2;margin:0 0 14px;letter-spacing:-.005em}
+  .title .auth{margin:0;font-size:17px}
+  .title .aff{margin:4px 0 0;font-size:15px;color:var(--mute);font-style:italic}
+  .title .date{margin:18px 0 0;font-size:14px;color:var(--mute)}
+  h2{font-size:17px;font-weight:600;margin:44px 0 10px;text-transform:none}
+  h2 .no{display:inline-block;width:2.2em}
+  p{margin:0 0 1em} p.abs{font-size:15.5px;line-height:1.55}
+  .abs-head{font-weight:600;font-size:15.5px;margin:0 0 4px;text-align:center}
+  /* figure */
+  figure.fig{margin:36px 0 0}
+  .figbox{position:relative;background:#000;aspect-ratio:16/10;border:1px solid var(--ink)}
+  .figbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .figbox .void{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#999;font-style:italic;font-size:15px}
+  figcaption{max-width:var(--text);margin:14px auto 0;font-size:15px;line-height:1.5}
+  figcaption b{font-weight:600}
+  .ctl{max-width:var(--text);margin:8px auto 0;font-size:15px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .ctl .t{font-variant-numeric:tabular-nums;min-width:8.5em}
+  .ctl input[type=range]{-webkit-appearance:none;appearance:none;flex-basis:100%;width:100%;height:18px;background:transparent;margin:0}
+  .ctl input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--ink)}
+  .ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:14px;background:var(--ink);margin-top:-6.5px;border:0;border-left:7px solid var(--paper);border-right:7px solid var(--paper);box-sizing:content-box}
+  .ctl input[type=range]::-moz-range-track{height:1px;background:var(--ink)}
+  .ctl input[type=range]::-moz-range-thumb{width:1px;height:14px;background:var(--ink);border:0;border-radius:0}
+  .ctl .keys{color:var(--mute);font-size:13px;flex-basis:100%}
+  /* data table */
+  table.data{border-collapse:collapse;max-width:var(--text);margin:26px auto 0;width:100%;font-size:15px}
+  table.data caption{text-align:left;font-size:15px;margin-bottom:6px;caption-side:top}
+  table.data th,table.data td{text-align:left;padding:4px 10px 4px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:400}
+  table.data th{color:var(--mute);width:38%}
+  table.data tr:first-child th,table.data tr:first-child td{border-top:1px solid var(--ink)}
+  table.data td{font-variant-numeric:tabular-nums}
+  .refs{max-width:var(--text);margin:26px auto 0;font-size:15px}
+  .refs p{margin:0 0 6px}
+  /* appendix / contact sheet */
+  .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px;margin-top:22px}
+  .sheet a{display:block;text-decoration:none;color:var(--ink)}
+  .sheet .box{aspect-ratio:1;background:#000;border:1px solid var(--ink);overflow:hidden;position:relative}
+  .sheet img,.sheet iframe{width:100%;height:100%;object-fit:cover;display:block;border:0}
+  .sheet iframe{position:absolute;inset:0;pointer-events:none}
+  .sheet .cap{font-size:13px;margin-top:5px;line-height:1.35}
+  .sheet .cap i{color:var(--mute)}
+  .sheet a.void .box{border-color:var(--rule);opacity:.35}
+  .sheet a.mine .cap::before{content:"✱ ";color:var(--ref)}
+  .sheet a:hover .box,.sheet a:focus-visible .box{outline:2px solid var(--ref);outline-offset:-1px}
+  .note{font-size:14px;color:var(--mute);margin-top:12px}
+  .hide{display:none!important}
+  .err{color:var(--ref);font-size:14px}
+  /* margin marks */
+  .marg{position:relative}
+  .marg .mk{position:absolute;left:-2.2em;top:.15em;color:var(--ref);font-size:14px}
+  @media (max-width:760px){ :root{font-size:16px} .page{padding:0 16px 80px} .title{margin:48px auto 30px} .title h1{font-size:26px} .figbox{aspect-ratio:4/3} .ctl .keys{display:none} .marg .mk{position:static;margin-right:.4em} }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="run">
+  <span>DATASTREAMERS · <span id="runfig">—</span></span>
+  <nav><a href="#/abstract" id="nA">Abstract</a><a href="#/s" id="nF">Figures</a><a href="#/wall" id="nW">Appendix A</a><a href="#/errata" id="nE">Errata</a><a href="#/op" id="nO">Author’s copy</a></nav>
+</header>
+
+<section class="title col" id="titleblock">
+  <h1>Corrupted frames from a Schwarzschild simulation following buffer failure</h1>
+  <p class="auth">SYST3M C0R3</p>
+  <p class="aff">Ink mainnet, contract 0xd0bd…C386</p>
+  <p class="date" id="date">—</p>
+</section>
+
+
+
+<!-- figure view -->
+<section id="figview">
+  <figure class="fig">
+    <div class="figbox"><iframe id="eng" title="figure render" allow="fullscreen"></iframe><div class="void hide" id="figvoid"></div></div>
+    <figcaption id="cap"></figcaption>
+    <div class="ctl">
+      <span class="t">t = <span id="tnow">0.00</span> s</span>
+      <button id="hold" aria-pressed="false">hold</button>
+      <button id="back">rewind 2 s</button>
+      <button id="fwd">advance 2 s</button>
+      <button id="rate" aria-pressed="false">half speed</button>
+      <button id="home">reset camera</button>
+      <button id="full">enlarge</button>
+      <input type="range" id="bar" min="0" max="1000" value="0" aria-label="simulation clock">
+      <span class="keys">Drag to orbit, shift-drag to pan, wheel to zoom. Space holds, arrow keys step the clock, 0 resets the camera, R opens a random figure.</span>
+    </div>
+  </figure>
+  <table class="data" id="tele"><caption id="telecap"></caption></table>
+  <div class="refs" id="refs"></div>
+</section>
+
+<section class="col" id="abstract">
+  <p class="abs-head">Abstract</p>
+  <p class="abs">We report 1000 frames recovered from a real-time Schwarzschild null-geodesic simulation after an uncharacterised failure of its matter buffers. In every frame the geodesic integration remains correct: light bends, the shadow radius matches the analytic value of 3√3/2, and Keplerian shear on the accretion structure is preserved. Everything else is wrong. The 22 matter buffers were found to contain foreign data (code, tickers, morse, barcodes, static, runes) rather than plasma, and in 246 frames two buffers had collapsed into one object. Five classes of anomaly are catalogued as errata: infall, flicker, glitch, sweep and scatter.</p>
+  <p class="abs"><i>Methods.</i> Frames are rendered live in WebGL2 from per-frame recipes; nothing is pre-rendered. <span id="methods">Chain state unavailable.</span> Each figure below is one recovered frame; the reader may orbit, pan and zoom the camera and rewind the simulation clock. Cause of failure: undetermined.</p>
+</section>
+
+<!-- appendix -->
+<section id="wallview" class="hide">
+  <h2 id="wtitle"></h2>
+  <p class="note" id="wnote"></p>
+  <div class="sheet" id="sheet"></div>
+</section>
+
+<!-- errata -->
+<section id="erratav" class="hide col">
+  <h2>Errata</h2>
+  <div id="errata"></div>
+</section>
+
+<!-- author's copy -->
+<section id="opview" class="hide">
+  <h2>Author’s copy</h2>
+  <p class="col" id="optext"></p>
+  <div class="sheet" id="opsheet"></div>
+</section>
+
+</div>
+
+<script>
+// ---------------------------------------------------------------- config
+const CFG = {
+  base: 'https://img.syst3mc0r3.art/datastreamers/',
+  rpc: 'https://rpc-gel.inkonchain.com', chainId: 57073,
+  contract: '0xd0bd2E8dD22F65d7d4B696bd9953dC816A82C386', supply: 1000, loopSec: 90,
+  os: 'https://opensea.io/assets/ink/0xd0bd2E8dD22F65d7d4B696bd9953dC816A82C386/',
+};
+const $ = s => document.querySelector(s);
+const short = a => a ? a.slice(0,6)+'…'+a.slice(-4) : '—';
+const fig = id => `Fig. ${id}`;
+
+// ---------------------------------------------------------------- rpc
+let rpcId = 1;
+async function rpc(method, params){ const r = await fetch(CFG.rpc,{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({jsonrpc:'2.0',id:rpcId++,method,params})}); const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result; }
+async function rpcBatch(calls){ const body = calls.map((c,i)=>({jsonrpc:'2.0',id:i,method:c.method,params:c.params}));
+  const r = await fetch(CFG.rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  const j = await r.json(); const out=[]; for (const x of (Array.isArray(j)?j:[j])) out[x.id]=x.error?null:x.result; return out; }
+const SEL = { totalSupply:'0x18160ddd', ownerOf:'0x6352211e', mintOpen:'0x24bbd049' };
+const w32 = n => BigInt(n).toString(16).padStart(64,'0');
+const TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
+const callOwner = id => ({method:'eth_call',params:[{to:CFG.contract,data:SEL.ownerOf+w32(id)},'latest']});
+async function ownersOf(ids){ if(!ids.length) return []; const rs = await rpcBatch(ids.map(callOwner)); return rs.map(r => r && r.length===66 ? '0x'+r.slice(-40) : null); }
+async function deployBlock(){ const k='ds:deployBlock:'+CFG.contract; const c=localStorage.getItem(k); if (c) return +c;
+  let hi = Number(await rpc('eth_blockNumber',[])), lo = 0;
+  while (lo < hi){ const mid=(lo+hi)>>1; const code=await rpc('eth_getCode',[CFG.contract,'0x'+mid.toString(16)]); if (code && code!=='0x') hi=mid; else lo=mid+1; }
+  localStorage.setItem(k, lo); return lo; }
+async function transfersTo(addr){ const from = await deployBlock(), latest = Number(await rpc('eth_blockNumber',[]));
+  const topic2 = '0x'+addr.slice(2).toLowerCase().padStart(64,'0'); const ids = new Set(); const win=9000, calls=[];
+  for (let b=from; b<=latest; b+=win) calls.push({method:'eth_getLogs',params:[{address:CFG.contract,fromBlock:'0x'+b.toString(16),toBlock:'0x'+Math.min(latest,b+win-1).toString(16),topics:[TRANSFER,null,topic2]}]});
+  for (let i=0;i<calls.length;i+=20){ const rs=await rpcBatch(calls.slice(i,i+20)); for (const logs of rs) for (const l of (logs||[])) ids.add(Number(BigInt(l.topics[3]))); }
+  return [...ids]; }
+
+// ---------------------------------------------------------------- state
+const S = { index:null, id:null, tele:null, wallet:null, mine:new Set(), block:null, supply:null, open:null };
+const eng = $('#eng'); const post = m => eng.contentWindow && eng.contentWindow.postMessage(m,'*');
+async function loadIndex(){ if (S.index) return S.index; S.index = await (await fetch(CFG.base+'index.json')).json(); return S.index; }
+async function chainStatus(){ try{
+  const [bn,ts,mo] = await rpcBatch([{method:'eth_blockNumber',params:[]},{method:'eth_call',params:[{to:CFG.contract,data:SEL.totalSupply},'latest']},{method:'eth_call',params:[{to:CFG.contract,data:SEL.mintOpen},'latest']}]);
+  S.block=Number(bn); S.supply = ts?Number(BigInt(ts)):null; S.open = mo?BigInt(mo)!==0n:null;
+  $('#methods').textContent = `At block ${S.block.toLocaleString()} on Ink, ${S.supply ?? '?'} of ${CFG.supply} frames have been catalogued on-chain${S.open?' and cataloguing remains open':''}.`;
+}catch{ $('#methods').textContent = 'Chain state unavailable at time of reading.'; } }
+$('#date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+
+// ---------------------------------------------------------------- caption language
+const OBJ = { 'disk':'an accretion disk', 'field':'a debris field with no disk', 'jets':'polar jets with no disk', 'twin rings':'twin rings',
+  'warped disk':'a warped accretion disk', 'disk + jets':'an accretion disk with polar jets', 'disk + field':'an accretion disk inside a debris field',
+  'field + jets':'a debris field with polar jets', 'warped twin':'warped twin rings' };
+const ANG = { 'edge-on':'viewed edge-on', 'tilted':'viewed at a tilt', 'face-on':'viewed face-on' };
+const FRM = { 'close':'close framing', 'mid':'mid framing', 'wide':'wide framing' };
+const STR = { 'standard disk':'', 'wide disk':'The disk is unusually wide.', 'thin ring':'The disk has thinned to a ring.', 'sky':'', 'short cone':'The jet cone is short.', 'long cone':'The jet cone is long.' };
+const buf = b => b.replace(/_/g,' ');
+function caption(r){
+  const a = `<b>${fig(r.id)}.</b> Recovered frame showing ${OBJ[r.obj]||r.obj}, ${ANG[r.angle]||r.angle}, ${FRM[r.frame]||r.frame}.`;
+  const parts = [];
+  if (r.buf2 && r.buf2!=='none') parts.push(`Two buffers occupy the object: <a class="ref" href="#/trace/buf/${r.buf}">${buf(r.buf)}</a> inside, <a class="ref" href="#/trace/buf/${r.buf2}">${buf(r.buf2)}</a> outside.`);
+  else parts.push(`Matter buffer: <a class="ref" href="#/trace/buf/${r.buf}">${buf(r.buf)}</a>.`);
+  if (STR[r.struct]) parts.push(STR[r.struct]);
+  if (r.gaps==='yes') parts.push('Gaps are present in the disk.');
+  if (r.beam==='symmetric') parts.push('Relativistic beaming is symmetric, which is non-physical.');
+  if (r.roll==='rolled') parts.push('The camera is rolled.');
+  if (r.off==='off-center') parts.push('The hole is off-centre in frame.');
+  const sym = Object.entries(r.sym);
+  parts.push(sym.length ? 'Anomalies observed: ' + sym.map(([k,v])=>`<a class="ref" href="#/trace/sym:${k}/${v}">${k} (${v})</a>`).join(', ') + '.' : 'No anomalies observed; the corruption is confined to the buffer.');
+  return a+' '+parts.join(' ');
+}
+function refsFor(r, idx){
+  const same = (pred, label) => { const ids = idx.filter(x=>x.id!==r.id && pred(x)).map(x=>x.id); if (!ids.length) return '';
+    const pick = ids.slice(0,4).map(i=>`<a class="ref" href="#/s/${i}">${i}</a>`).join(', ');
+    return `<p>cf. Figs. ${pick}${ids.length>4?` and ${ids.length-4} others`:''} (${label}).</p>`; };
+  const out = [ same(x=>x.buf===r.buf||x.buf2===r.buf, `same buffer, ${buf(r.buf)}`), same(x=>x.obj===r.obj, `same object`) ];
+  for (const [k,v] of Object.entries(r.sym)) out.push(same(x=>x.sym[k]===v, `${k} ${v}`));
+  return out.join('');
+}
+
+// ---------------------------------------------------------------- figure view
+async function showFigure(id){
+  id = Math.min(CFG.supply, Math.max(1, id|0)); S.id = id; show('fig');
+  if (!location.hash.startsWith('#/s/')) history.replaceState(null,'','#/s/'+id);
+  document.title = `${fig(id)} — Corrupted frames from a Schwarzschild simulation`; $('#runfig').textContent = fig(id);
+  const idx = await loadIndex(); if (S.id!==id) return; const r = idx[id-1];
+  eng.src = `${CFG.base}view.html?${r.q}&hud=0&embed=1`; $('#figvoid').classList.add('hide');
+  $('#cap').innerHTML = caption(r);
+  $('#telecap').textContent = `Table ${id}. Live simulation state for ${fig(id)}.`; $('#tele').innerHTML = `<caption>Table ${id}. Live simulation state for ${fig(id)}.</caption><tr><th>Simulation clock</th><td>awaiting telemetry</td></tr>`;
+  $('#refs').innerHTML = refsFor(r, idx) + `<p>Permanent link: <a href="${CFG.base}t/${id}">${CFG.base.replace('https://','')}t/${id}</a>. Catalogue: <a id="oslink" href="${CFG.os}${id}">OpenSea</a>. <a class="ref" href="#" id="rnd">Random figure.</a></p>`;
+  $('#rnd').onclick = e => { e.preventDefault(); location.hash='#/s/'+(1+Math.floor(Math.random()*CFG.supply)); };
+  const [o] = await ownersOf([id]); if (S.id!==id) return;
+  const you = S.wallet && o && o.toLowerCase()===S.wallet.toLowerCase();
+  const held = o ? `Held by ${you?'the reader':short(o)}.` : `Not yet catalogued on-chain; <a href="https://syst3mc0r3.art">still in the buffer</a>.`;
+  $('#refs').insertAdjacentHTML('afterbegin', `<p class="marg">${you?'<span class="mk">✱</span>':''}${held}</p>`);
+}
+function renderTele(t){
+  const geo = {1:'disk',2:'shell',4:'jets',8:'field',16:'warp',32:'tilt'}; const g = Object.keys(geo).filter(b=>t.geo&b).map(b=>geo[b]).join(' + ')||'disk';
+  const sym = ['infall','flicker','glitch','sweep','scatter'].filter(k=>t[k]>0).map(k=>`${k} ${t[k].toFixed(2)}`).join(', ')||'none active';
+  $('#tele').innerHTML = `<caption>${$('#telecap').textContent}</caption>
+    <tr><th>Simulation clock</th><td>${t.t.toFixed(2)} s${t.paused?' (held)':''}${t.rate!==1?`, ${t.rate}× rate`:''}</td></tr>
+    <tr><th>Camera</th><td>inclination ${t.incl.toFixed(1)}°, azimuth ${(((t.az%360)+360)%360).toFixed(1)}°, field of view ${t.fov.toFixed(2)}</td></tr>
+    <tr><th>Exposure</th><td>${t.expo.toFixed(2)}${t.auto?' (automatic)':' (manual)'}</td></tr>
+    <tr><th>Geometry</th><td>${g}</td></tr>
+    <tr><th>Orbital motion</th><td>${t.dir>0?'prograde':'retrograde'}, ${t.speed.toFixed(2)}</td></tr>
+    <tr><th>Anomalies</th><td>${sym}</td></tr>
+    <tr><th>Render</th><td>${t.w} × ${t.h}${t.level?`, preview at 1/${2**t.level}`:''}, ${t.fps.toFixed(0)} frames/s</td></tr>`;
+  $('#tnow').textContent = t.t.toFixed(2);
+  if (!scrubbing) $('#bar').value = Math.round((((t.t%CFG.loopSec)+CFG.loopSec)%CFG.loopSec)/CFG.loopSec*1000);
+}
+addEventListener('message', e => { if (e.data && e.data.ds==='tele'){ S.tele=e.data; if (!$('#figview').classList.contains('hide')) renderTele(e.data); } });
+let scrubbing=false; const bar=$('#bar');
+const seekBar = () => { const base = S.tele ? Math.floor(S.tele.t/CFG.loopSec)*CFG.loopSec : 0; post({ds:'seek', t: base + bar.value/1000*CFG.loopSec}); };
+bar.addEventListener('pointerdown', ()=>{ scrubbing=true; post({ds:'pause'}); $('#hold').setAttribute('aria-pressed','true'); });
+bar.addEventListener('input', seekBar); bar.addEventListener('pointerup', ()=>{ scrubbing=false; }); bar.addEventListener('change', ()=>{ scrubbing=false; });
+$('#hold').onclick = () => { const on = $('#hold').getAttribute('aria-pressed')!=='true'; post({ds:on?'pause':'play'}); $('#hold').setAttribute('aria-pressed',on); };
+$('#rate').onclick = () => { const on = $('#rate').getAttribute('aria-pressed')!=='true'; post({ds:'rate',v:on?0.5:1}); $('#rate').setAttribute('aria-pressed',on); };
+$('#back').onclick = () => S.tele && post({ds:'seek',t:S.tele.t-2}); $('#fwd').onclick = () => S.tele && post({ds:'seek',t:S.tele.t+2});
+$('#home').onclick = () => post({ds:'home'});
+$('#full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : eng.requestFullscreen();
+addEventListener('keydown', e => { if ($('#figview').classList.contains('hide') || e.target.tagName==='INPUT') return;
+  if (e.key===' '){ e.preventDefault(); $('#hold').click(); } else if (e.key==='ArrowLeft'){ e.preventDefault(); $('#back').click(); }
+  else if (e.key==='ArrowRight'){ e.preventDefault(); $('#fwd').click(); } else if (e.key==='0') post({ds:'home'});
+  else if (e.key==='r'||e.key==='R') $('#rnd') && $('#rnd').click(); });
+
+// ---------------------------------------------------------------- appendix / trace
+let seq=0;
+async function showSheet(filter){
+  show('wall'); const my=++seq; const idx = await loadIndex(); if (my!==seq) return;
+  let rows = idx, title = 'Appendix A. Complete figure set', note = 'All 1000 recovered frames in catalogue order. Four are shown live. Frames not yet catalogued on-chain are greyed.';
+  if (filter){ const [k,v]=filter;
+    if (k==='buf'){ rows = idx.filter(x=>x.buf===v||x.buf2===v); title = `Figures sharing the buffer “${buf(v)}”`; note = `${idx.filter(x=>x.buf===v).length} as primary buffer, ${idx.filter(x=>x.buf2===v).length} as secondary.`; }
+    else if (k.startsWith('sym:')){ const s=k.slice(4); rows = idx.filter(x=>x.sym[s]===v); title = `Figures exhibiting ${s} (${v})`; note = `${rows.length} frames. See Errata.`; }
+    else { rows = idx.filter(x=>x[k]===v); title = `Figures with ${k} = ${v}`; note = `${rows.length} frames.`; }
+  }
+  $('#wtitle').textContent = title; $('#wnote').textContent = note; $('#runfig').textContent = filter ? 'Cross-reference' : 'Appendix A';
+  const live = new Set(); if (!filter) while (live.size<4) live.add(rows[Math.floor(Math.random()*rows.length)].id);
+  const g = $('#sheet'); g.innerHTML=''; const frag = document.createDocumentFragment();
+  for (const r of rows){ const a=document.createElement('a'); a.href='#/s/'+r.id; a.dataset.id=r.id; if (S.mine.has(r.id)) a.className='mine';
+    const inner = live.has(r.id) ? `<iframe src="${CFG.base}view.html?${r.q}&hud=0&ss=1&size=300" tabindex="-1" title=""></iframe>` : `<img loading="lazy" src="${CFG.base}img/${r.id}.webp" alt="">`;
+    a.innerHTML = `<div class="box">${inner}</div><div class="cap">${fig(r.id)} <i>${r.obj}, ${buf(r.buf)}</i></div>`; frag.appendChild(a); }
+  g.appendChild(frag);
+  const tiles=[...g.children]; for (let i=0;i<tiles.length;i+=80){ if (my!==seq) return; const os = await ownersOf(tiles.slice(i,i+80).map(t=>+t.dataset.id));
+    os.forEach((o,j)=>{ if (!o) tiles[i+j].classList.add('void'); else if (S.wallet && o.toLowerCase()===S.wallet.toLowerCase()) tiles[i+j].classList.add('mine'); }); }
+}
+
+// ---------------------------------------------------------------- errata
+async function showErrata(){ show('errata'); $('#runfig').textContent='Errata'; const idx = await loadIndex();
+  const desc = { infall:'matter crosses the horizon faster than the geodesic solution permits', flicker:'buffer luminosity varies with no physical source',
+    glitch:'buffer contents shear discontinuously along the orbit', sweep:'a bright front passes through the buffer at fixed period', scatter:'orbital velocity departs from Keplerian, breaking the disk into fragments' };
+  let n=1, h='';
+  for (const s of ['infall','flicker','glitch','sweep','scatter']){ const c={}; let tot=0; for (const r of idx) if (r.sym[s]){ c[r.sym[s]]=(c[r.sym[s]]||0)+1; tot++; }
+    h += `<p><b>Erratum ${n++}.</b> <i>${s[0].toUpperCase()+s.slice(1)}</i> — ${desc[s]}. Observed in ${tot} figures: ${['low','mid','high'].filter(l=>c[l]).map(l=>`<a class="ref" href="#/trace/sym:${s}/${l}">${l}, ${c[l]}</a>`).join('; ')}.</p>`; }
+  const two = idx.filter(r=>r.buf2 && r.buf2!=='none').length;
+  h += `<p><b>Erratum ${n++}.</b> <i>Buffer collision</i> — two buffers resolved onto one object. Observed in ${two} figures.</p>`;
+  h += `<p><b>Erratum ${n}.</b> <i>Symmetric beaming</i> — Doppler beaming absent. Observed in ${idx.filter(r=>r.beam==='symmetric').length} figures: <a class="ref" href="#/trace/beam/symmetric">list</a>.</p>`;
+  $('#errata').innerHTML = h; }
+
+// ---------------------------------------------------------------- author's copy
+async function connect(){ if (!window.ethereum){ $('#optext').innerHTML='<span class="err">No wallet is available in this browser.</span> <a class="ref" href="#/s">Return to the figures.</a>'; return; }
+  try{ const [a]=await ethereum.request({method:'eth_requestAccounts'}); S.wallet=a; localStorage.setItem('ds:wallet',a);
+    try{ await ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x'+CFG.chainId.toString(16)}]}); }catch{} }
+  catch{ $('#optext').innerHTML='<span class="err">Connection refused.</span>'; } }
+async function showOperator(){ show('op'); $('#runfig').textContent='Author’s copy'; const my=++seq;
+  $('#optext').textContent='This copy may be annotated for a reader. Connecting wallet…'; $('#opsheet').innerHTML='';
+  if (!S.wallet) await connect(); if (!S.wallet || my!==seq) return;
+  $('#optext').textContent = `Annotated for ${short(S.wallet)}. Scanning the transfer log…`;
+  let ids=[]; try{ ids = await transfersTo(S.wallet); }catch(e){ $('#optext').innerHTML=`<span class="err">Transfer log unavailable: ${e.message}</span>`; return; }
+  if (my!==seq) return; const os = await ownersOf(ids); const mine = ids.filter((id,i)=>os[i]&&os[i].toLowerCase()===S.wallet.toLowerCase()).sort((a,b)=>a-b); S.mine=new Set(mine);
+  $('#optext').innerHTML = mine.length ? `Annotated for ${short(S.wallet)}. The reader holds ${mine.length} figure${mine.length===1?'':'s'}, marked ✱ throughout this copy.` : `Annotated for ${short(S.wallet)}. The reader holds no figures. <a href="https://syst3mc0r3.art">Frames remain in the buffer.</a>`;
+  const idx = await loadIndex(); const frag=document.createDocumentFragment();
+  for (const id of mine){ const r=idx[id-1]; const a=document.createElement('a'); a.href='#/s/'+id; a.className='mine';
+    a.innerHTML = `<div class="box"><img loading="lazy" src="${CFG.base}img/${id}.webp" alt=""></div><div class="cap">${fig(id)} <i>${r.obj}, ${buf(r.buf)}</i></div>`; frag.appendChild(a); }
+  $('#opsheet').appendChild(frag); }
+
+// ---------------------------------------------------------------- router
+function show(v){ for (const [k,el] of Object.entries({fig:'#figview',wall:'#wallview',errata:'#erratav',op:'#opview'})) $(el).classList.toggle('hide', k!==v);
+  if (v!=='fig') eng.src='about:blank';
+  $('#nF').classList.toggle('on',v==='fig'); $('#nW').classList.toggle('on',v==='wall'); $('#nE').classList.toggle('on',v==='errata'); $('#nO').classList.toggle('on',v==='op'); $('#nA').classList.remove('on'); }
+function route(){ const h = location.hash.replace(/^#\/?/,'').split('/');
+  if (h[0]==='abstract'){ $('#abstract').scrollIntoView({behavior:'smooth'}); return; }
+  if (h[0]==='wall') showSheet(null); else if (h[0]==='trace'&&h[1]) showSheet([h[1],decodeURIComponent(h[2]||'')]);
+  else if (h[0]==='errata') showErrata(); else if (h[0]==='op') showOperator();
+  else if (h[0]==='s'&&h[1]) showFigure(+h[1]); else showFigure(S.id || 1+Math.floor(Math.random()*CFG.supply));
+  if (h[0]!=='abstract' && location.hash.length>2) window.scrollTo({top:$('#figview').classList.contains('hide')?$('#wallview').offsetTop-40:$('#figview').offsetTop-40, behavior:'smooth'}); }
+addEventListener('hashchange', route);
+(async()=>{ const w=localStorage.getItem('ds:wallet'); if (w&&window.ethereum){ try{ const [a]=await ethereum.request({method:'eth_accounts'}); if (a&&a.toLowerCase()===w.toLowerCase()) S.wallet=a; }catch{} }
+  chainStatus(); setInterval(chainStatus,60000); route(); })();
+</script>
+</body>
+</html>

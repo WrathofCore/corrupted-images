@@ -1,0 +1,13 @@
+{
+ "rewrites": [
+  {
+   "source": "/",
+   "has": [{ "type": "host", "value": "datastreamers.syst3mc0r3.art" }],
+   "destination": "/datastreamers/index.html"
+  },
+  {
+   "source": "/datastreamers/t/:id",
+   "destination": "/datastreamers/t/:id.html"
+  }
+ ]
+}

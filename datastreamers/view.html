@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>STRANGE ATTRACTORS</title>
+<title>DATASTREAMERS</title>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{display:block;width:100vw;height:100vh;cursor:grab}
@@ -585,7 +585,7 @@ function bakeTiles(n){
   for (let i=0;i<n&&queue.length;i++){ const [x,y]=queue.shift(); gl.scissor(x*tw,y*th,tw,th); gl.drawArrays(gl.TRIANGLES,0,3); }
   gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   const done = TILES*TILES-queue.length;
-  if (queue.length){ status.textContent=`refining ${Math.round(100*done/(TILES*TILES))}%`; status.classList.add('on'); }
+  if (queue.length){ status.textContent=`refining ${Math.round(100*done/(TILES*TILES))}%`; if(Q.get('hud')!=='0') status.classList.add('on'); }
   else { showing={target:full,div:1,ss:P.ss}; setTimeout(()=>status.classList.remove('on'),400); }
 }
 function adapt(){
@@ -602,12 +602,42 @@ function adapt(){
 }
 
 const t0=performance.now();
+// ---------------------------------------------------------------- DS_BRIDGE (console)
+const CLK={off:0,rate:1,paused:false,pt:0};
+function wallT(){ return (performance.now()-t0)/1000; }
+function simT(){ return CLK.paused ? CLK.pt : wallT()*CLK.rate+CLK.off; }
+function seekT(t){ if (CLK.paused) CLK.pt=t; else CLK.off=t-wallT()*CLK.rate; }
+const EMBED = Q.get('embed')==='1';
+if (Q.get('hud')==='0'){ const st=document.createElement('style'); st.textContent='#s{display:none!important}'; document.head.appendChild(st); }
+addEventListener('message',e=>{
+  const m=e.data; if(!m||!m.ds) return;
+  switch(m.ds){
+    case 'seek':  seekT(+m.t); break;
+    case 'pause': if(!CLK.paused){ CLK.pt=simT(); CLK.paused=true; } break;
+    case 'play':  if(CLK.paused){ CLK.paused=false; seekT(CLK.pt); } break;
+    case 'rate':  { const t=simT(); CLK.rate=Math.max(0,+m.v); seekT(t); } break;
+    case 'motion': if (m.k in M) M[m.k]=+m.v; break;
+    case 'expo':  if (m.v==='auto') E.auto=true; else { E.auto=false; E.val=+m.v; } break;
+    case 'home':  Object.assign(P,{incl:HOME.incl,roll:HOME.roll,az:HOME.az,fov:HOME.fov,pan:[0,0]}); requestBake(); break;
+    case 'key':   dispatchEvent(new KeyboardEvent('keydown',{key:m.key})); break;
+  }
+});
+let _teleN=0, _teleLast=performance.now(), _fps=60;
+function tele(){
+  if(!EMBED || (++_teleN%10)) return;
+  const now=performance.now(); _fps=10000/Math.max(1,now-_teleLast); _teleLast=now;
+  parent.postMessage({ds:'tele', t:simT(), paused:CLK.paused, rate:CLK.rate, expo:E.val, auto:E.auto, level, fov:P.fov,
+    incl:P.incl/DEG, az:P.az/DEG, roll:P.roll/DEG, speed:M.speed, dir:M.dir, infall:M.infall, flicker:M.flicker,
+    glitch:M.glitch, sweep:M.sweep, scatter:M.scatter, style:styleName, style2:Q.get('style2')||null,
+    geo:P.geo, w:W, h:H, fps:_fps}, '*');
+}
+
 function setShadeUniforms(S_){
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,S_.target.t0); gl.uniform1i(U(shadeP,'uH0'),0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,S_.target.t1); gl.uniform1i(U(shadeP,'uH1'),1);
   gl.uniform1i(U(shadeP,'uSS'),S_.ss); gl.uniform1i(U(shadeP,'uDiv'),S_.div);
   gl.uniform2f(U(shadeP,'uFCScale'),1,1);
-  gl.uniform1f(U(shadeP,'uT'),(performance.now()-t0)/1000); gl.uniform1f(U(shadeP,'uSpeed'),M.speed*M.dir); gl.uniform1f(U(shadeP,'uAz'),P.az);
+  gl.uniform1f(U(shadeP,'uT'),simT()); gl.uniform1f(U(shadeP,'uSpeed'),M.speed*M.dir); gl.uniform1f(U(shadeP,'uAz'),P.az);
   gl.uniform1f(U(shadeP,'uInfall'),M.infall); gl.uniform1f(U(shadeP,'uFlicker'),M.flicker);
   gl.uniform1f(U(shadeP,'uGlitch'),M.glitch); gl.uniform1f(U(shadeP,'uSweep'),M.sweep);
   gl.uniform1f(U(shadeP,'uScatter'),M.scatter);
@@ -640,6 +670,7 @@ function frame(){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,W,H);
   setShadeUniforms(s);
   gl.drawArrays(gl.TRIANGLES,0,3);
+  tele();
   requestAnimationFrame(frame);
 }
 
