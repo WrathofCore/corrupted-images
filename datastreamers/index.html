@@ -322,12 +322,12 @@ async function showOperator(){ show('op'); $('#runfig').textContent='Author’s 
 function show(v){ for (const [k,el] of Object.entries({fig:'#figview',wall:'#wallview',errata:'#erratav',op:'#opview'})) $(el).classList.toggle('hide', k!==v);
   if (v!=='fig') eng.src='about:blank';
   $('#nF').classList.toggle('on',v==='fig'); $('#nW').classList.toggle('on',v==='wall'); $('#nE').classList.toggle('on',v==='errata'); $('#nO').classList.toggle('on',v==='op'); $('#nA').classList.remove('on'); }
-function route(){ const h = location.hash.replace(/^#\/?/,'').split('/');
+function route(){ const h = location.hash.replace(/^#\/?/,'').split('/'); const deep = location.hash.length>2;
   if (h[0]==='abstract'){ $('#abstract').scrollIntoView({behavior:'smooth'}); return; }
   if (h[0]==='wall') showSheet(null); else if (h[0]==='trace'&&h[1]) showSheet([h[1],decodeURIComponent(h[2]||'')]);
   else if (h[0]==='errata') showErrata(); else if (h[0]==='op') showOperator();
   else if (h[0]==='s'&&h[1]) showFigure(+h[1]); else showFigure(S.id || 1+Math.floor(Math.random()*CFG.supply));
-  if (h[0]!=='abstract' && location.hash.length>2) window.scrollTo({top:$('#figview').classList.contains('hide')?$('#wallview').offsetTop-40:$('#figview').offsetTop-40, behavior:'smooth'}); }
+  if (h[0]!=='abstract' && deep) window.scrollTo({top:$('#figview').classList.contains('hide')?$('#wallview').offsetTop-40:$('#figview').offsetTop-40, behavior:'smooth'}); }
 addEventListener('hashchange', route);
 (async()=>{ const w=localStorage.getItem('ds:wallet'); if (w&&window.ethereum){ try{ const [a]=await ethereum.request({method:'eth_accounts'}); if (a&&a.toLowerCase()===w.toLowerCase()) S.wallet=a; }catch{} }
   chainStatus(); setInterval(chainStatus,60000); route(); })();
